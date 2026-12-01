@@ -455,7 +455,7 @@ var DATOS = {
     };
   }), 10);
 
-  /* ---------- 4. Video de Facebook (SDK oficial) ---------- */
+ /* ---------- 4. Video de Facebook (Iframe directo) ---------- */
   function panelVideo(){
     var V = DATOS.videos;
     var p = nuevoPanel("▶", V.titulo, V.sub, V.color, 'video');
@@ -464,7 +464,6 @@ var DATOS = {
 
     var i = 0;
     var tmr = null;
-    var arrancado = false;
 
     function mostrar(){
       if (!V.items.length) return;
@@ -474,20 +473,20 @@ var DATOS = {
 
       box.innerHTML = '';
 
-      var fbDiv = document.createElement('div');
-      fbDiv.className = 'fb-video';
-      fbDiv.setAttribute('data-href', it.url);
-      fbDiv.setAttribute('data-width', w);
-      fbDiv.setAttribute('data-height', hh);
-      fbDiv.setAttribute('data-show-text', 'false');
-      fbDiv.setAttribute('data-autoplay', 'true');
-      fbDiv.setAttribute('data-allowfullscreen', 'true');
-      fbDiv.setAttribute('data-mute', 'true');
-      box.appendChild(fbDiv);
+      var src = 'https://www.facebook.com/plugins/video.php?href=' +
+        encodeURIComponent(it.url) +
+        '&show_text=false&autoplay=1&mute=1&width=' + w;
 
-      if (window.FB && FB.XFBML) {
-        try { FB.XFBML.parse(box); } catch(e){}
-      }
+      var iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.width = w;
+      iframe.height = hh;
+      iframe.style.border = '0';
+      iframe.style.width = '100%';
+      iframe.style.height = '100%';
+      iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      box.appendChild(iframe);
 
       if (tmr) clearTimeout(tmr);
       tmr = setTimeout(function(){
@@ -499,22 +498,10 @@ var DATOS = {
     return {
       el: p.el,
       iniciar: function(){
-        if (arrancado) return;
-        var esperar = setInterval(function(){
-          if (window.FB && FB.XFBML) {
-            clearInterval(esperar);
-            arrancado = true;
-            mostrar();
-          }
-        }, 400);
-        // Fallback: si el SDK no carga en 10 s, igual intentamos
-        setTimeout(function(){
-          if (!arrancado) { arrancado = true; mostrar(); }
-        }, 10000);
+        mostrar();
       }
     };
   }
-
   /* ---------- 5. Carné ---------- */
   function panelCarne(){
     var K = DATOS.carne;
