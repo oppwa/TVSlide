@@ -30,47 +30,69 @@
   }
   .cabecera h2 { margin: 0; font: normal 1.9rem/1.05 Impact, "Arial Black", Arial, sans-serif; letter-spacing: .02rem; }
   .cabecera p { margin: .2rem 0 0; font-size: .95rem; color: #aeb6c1; }
-  .cuerpo { flex: 1; min-height: 0; padding: .3rem 1.1rem 1rem; display: flex; flex-direction: column; }
+  .cuerpo { flex: 1; min-height: 0; padding: .3rem 1.1rem .8rem; display: flex; flex-direction: column; }
 
-  /* Paginador (listas largas que rotan solas) */
-  .zona { flex: 1; min-height: 0; transition: opacity .4s ease; }
-  .puntos { display: flex; justify-content: center; padding-top: .4rem; min-height: .6rem; }
+  /* Paginador (las listas largas rotan solas por páginas) */
+  .zona { flex: 1; min-height: 0; overflow: hidden; transition: opacity .4s ease; }
+  .puntos { display: flex; justify-content: center; padding-top: .35rem; min-height: .6rem; }
   .punto-p { width: .6rem; height: .6rem; border-radius: 50%; background: #3a4350; margin: 0 .25rem; }
   .punto-p.on { background: var(--c); }
 
-  /* Panel 1: Consejos Universitarios */
-  .sesion { display: flex; align-items: center; padding: .55rem .7rem; margin-bottom: .45rem; background: #1f242c; }
+  /* Panel 1: Consejos Universitarios y estado de diplomas */
+  .sesion { display: flex; align-items: center; padding: .45rem .6rem; margin-bottom: .4rem; background: #1f242c; }
   .sesion.proxima { background: var(--c); color: #0b0d10; }
-  .dia { flex: none; width: 4.4rem; text-align: center; }
-  .dia b { display: block; font: normal 2.7rem/1 Impact, "Arial Black", Arial, sans-serif; font-weight: normal; }
-  .dia span { font-size: 1rem; }
-  .info { flex: 1; margin-left: .9rem; }
-  .info b { display: block; font-size: 1.15rem; }
-  .info span { font-size: .95rem; opacity: .85; }
+  .dia { flex: none; width: 3.7rem; text-align: center; white-space: nowrap; }
+  .dia b { display: block; font: normal 2.3rem/1 Impact, "Arial Black", Arial, sans-serif; }
+  .dia span { font-size: .95rem; }
+  .info { flex: 1; min-width: 0; margin-left: .7rem; }
+  .info b { display: block; font-size: 1.02rem; }
+  .estado { display: block; font-size: .86rem; color: #f0a35c; }
+  .proxima .estado { color: #0b0d10; }
+  .pills { display: flex; margin-top: .3rem; }
+  .pill {
+    flex: none; font-size: .72rem; padding: .15rem .4rem; margin-right: .3rem; white-space: nowrap;
+    border: .1rem solid #4a5463; color: #9aa4b1;
+  }
+  .pill.ok { background: #3fb68b; border-color: #3fb68b; color: #0b0d10; font-weight: bold; }
   .vacio { font-size: 1.3rem; color: #aeb6c1; padding: 2rem 0; text-align: center; }
 
-  /* Paneles 2 a 5: línea de tiempo horizontal */
-  .linea { position: relative; display: flex; padding-top: .9rem; }
-  .riel { position: absolute; top: 2rem; height: .25rem; background: var(--c); opacity: .55; }
-  .paso { flex: 1; min-width: 0; position: relative; text-align: center; padding: 0 .2rem; }
+  /* Paneles 2 a 5: línea de tiempo horizontal con textos alternados arriba y abajo */
+  .linea { position: relative; display: flex; margin-top: .2rem; }
+  .riel { position: absolute; top: 7.625rem; height: .25rem; background: var(--c); opacity: .55; }
+  .paso { flex: 1; min-width: 0; position: relative; }
+  .lado { height: 6.6rem; display: flex; flex-direction: column; }
+  .arriba { justify-content: flex-end; }
+  .abajo { justify-content: flex-start; }
+  .tallo { flex: none; width: .15rem; height: .9rem; background: var(--c); opacity: .55; margin: 0 auto; }
+  .txt { flex: none; width: 180%; margin-left: -40%; text-align: center; }
+  .txt.ini { margin-left: 0; text-align: left; }
+  .txt.fin { margin-left: -80%; text-align: right; }
+  .txt b { display: block; font-size: 1rem; line-height: 1.15; margin-bottom: .25rem; }
+  .txt span { display: block; font-size: .85rem; line-height: 1.25; color: #aeb6c1; }
   .bola {
-    position: relative; width: 2.3rem; height: 2.3rem; margin: 0 auto .7rem; border-radius: 50%;
-    background: var(--c); color: #0b0d10; font: bold 1.2rem/2.3rem Verdana, Arial, sans-serif;
+    position: relative; z-index: 1; width: 2.3rem; height: 2.3rem; margin: 0 auto; border-radius: 50%;
+    background: var(--c); color: #0b0d10; font: bold 1.2rem/2.3rem Verdana, Arial, sans-serif; text-align: center;
   }
-  .paso b { display: block; font-size: 1rem; line-height: 1.15; margin-bottom: .3rem; }
-  .paso span { display: block; font-size: .85rem; line-height: 1.25; color: #aeb6c1; }
   .nota { margin-top: auto; padding-top: .6rem; border-top: .1rem solid #2a313b; font-size: .95rem; color: #d7dbe1; }
 
-  /* Panel 6: trámites */
-  .tramite { display: flex; align-items: center; padding: .42rem .5rem; border-bottom: .1rem solid #2a313b; }
-  .cod { flex: none; width: 4.4rem; font-weight: bold; font-size: .95rem; color: var(--c); }
-  .nom { flex: 1; min-width: 0; padding: 0 .6rem; }
-  .nom b { display: block; font-size: 1.05rem; line-height: 1.15; }
+  /* Panel 6: trámites y agenda telefónica */
+  .tramite, .contacto { display: flex; align-items: center; padding: .38rem .4rem; border-bottom: .1rem solid #2a313b; }
+  .cod { flex: none; width: 6.1rem; font-weight: bold; font-size: .88rem; color: var(--c); }
+  .cod.prov { font-size: .66rem; color: #aeb6c1; }
+  .nom { flex: 1; min-width: 0; padding: 0 .6rem 0 .3rem; }
+  .nom b { display: block; font-size: .95rem; line-height: 1.18; }
   .nom span { display: block; font-size: .82rem; line-height: 1.2; color: #aeb6c1; }
   .precio {
-    flex: none; min-width: 5.6rem; text-align: right; color: var(--c);
-    font: normal 1.7rem Impact, "Arial Black", Arial, sans-serif;
+    flex: none; min-width: 5.8rem; text-align: right; color: var(--c);
+    font: normal 1.55rem Impact, "Arial Black", Arial, sans-serif;
   }
+  .precio small { font-size: .9rem; margin-right: .25rem; }
+  .contacto { padding: .55rem .4rem; }
+  .nom.fac b { font-size: 1.1rem; }
+  .tel { flex: none; text-align: right; }
+  .tel b { display: block; font: normal 1.5rem Impact, "Arial Black", Arial, sans-serif; color: var(--c); }
+  .tel span { font-size: .9rem; color: #d7dbe1; }
+
   @media (prefers-reduced-motion: reduce) { .zona { transition: none; } }
 </style>
 </head>
@@ -80,27 +102,37 @@
 <script>
 /* =====================================================================
    DATOS DEL TABLERO  —  ESTO ES LO ÚNICO QUE HAY QUE EDITAR
-   Todo lo de abajo es de EJEMPLO: reemplácelo con la información oficial.
    ===================================================================== */
 var DATOS = {
 
-  /* Panel 1: fechas de Consejo Universitario (formato AAAA-MM-DD).
-     Las fechas que ya pasaron se ocultan solas. */
+  /* Panel 1: Consejos Universitarios.
+     fecha: AAAA-MM-DD.
+     hecho: cuántas etapas del diploma ya se cumplieron (0, 1, 2 o 3):
+            0 = en proceso, 1 = ya está en facultad, 2 = ya enviado a SUNEDU, 3 = registrado en SUNEDU.
+     Sin "hecho" = consejo futuro (se resalta como próxima sesión).
+     Los consejos con hecho 3 desaparecen solos; los futuros desaparecen cuando pasa su fecha. */
   consejos: {
     titulo: "Consejos Universitarios",
-    sub: "Próximas sesiones",
+    sub: "Próximas sesiones y estado de diplomas",
     color: "#f2b632",
+    etapas: ["En facultad", "Enviado SUNEDU", "Registro SUNEDU"],
+    estados: [
+      "En proceso · falta entregar a facultad",
+      "Falta enviar a SUNEDU",
+      "Falta registro en SUNEDU",
+      "Registrado en SUNEDU"
+    ],
     sesiones: [
-      { fecha: "2026-12-10", tipo: "Sesión ordinaria" },
-      { fecha: "2026-12-22", tipo: "Sesión ordinaria" },
-      { fecha: "2027-01-14", tipo: "Sesión ordinaria" },
-      { fecha: "2027-01-28", tipo: "Sesión ordinaria" },
-      { fecha: "2027-02-11", tipo: "Sesión ordinaria" },
-      { fecha: "2027-03-04", tipo: "Sesión ordinaria" }
+      { fecha: "2026-12-02", tipo: "Consejo Universitario" },
+      { fecha: "2026-11-10", tipo: "Consejo Universitario", hecho: 2 },
+      { fecha: "2026-11-12", tipo: "Consejo Universitario", hecho: 0 },
+      { fecha: "2026-11-17", tipo: "Consejo Universitario", hecho: 0 },
+      { fecha: "2026-11-25", tipo: "Consejo Universitario", hecho: 0 }
     ]
   },
 
-  /* Paneles 2 a 5: líneas de tiempo (hasta 6 pasos cada una) */
+  /* Paneles 2 a 5: líneas de tiempo (hasta 6 pasos cada una).
+     OJO: los pasos son de EJEMPLO, reemplácelos con los requisitos oficiales. */
   lineas: [
     {
       num: 2, titulo: "Bachillerato", sub: "Cómo obtenerlo", color: "#3fb68b",
@@ -152,23 +184,42 @@ var DATOS = {
     }
   ],
 
-  /* Panel 6: trámites. Las filas rotan solas por páginas si son muchas. */
-  tramites: {
-    titulo: "Trámites",
-    sub: "Código, detalle y precio",
+  /* Panel 6: alterna entre Trámites y Agenda telefónica, página por página.
+     Si el código es "PROVISIONADO", se muestra en pequeño. Precios en soles. */
+  panel6: {
     color: "#e2574c",
-    porPagina: 6,
-    segundos: 12,
-    items: [
-      { cod: "T-001", nombre: "Constancia de egresado", detalle: "Documento que acredita la culminación de estudios", precio: "S/ 00.00" },
-      { cod: "T-002", nombre: "Grado de bachiller", detalle: "Expediente completo y diploma", precio: "S/ 00.00" },
-      { cod: "T-003", nombre: "Título profesional", detalle: "Expediente completo y diploma", precio: "S/ 00.00" },
-      { cod: "T-004", nombre: "Duplicado de diploma", detalle: "Por pérdida o deterioro", precio: "S/ 00.00" },
-      { cod: "T-005", nombre: "Certificado de estudios", detalle: "Notas por semestre", precio: "S/ 00.00" },
-      { cod: "T-006", nombre: "Constancia de grado o título", detalle: "Para fines laborales o académicos", precio: "S/ 00.00" },
-      { cod: "T-007", nombre: "Copia fedatada", detalle: "Por documento", precio: "S/ 00.00" },
-      { cod: "T-008", nombre: "Constancia de no adeudo", detalle: "Requisito para trámites de grado", precio: "S/ 00.00" }
-    ]
+    tramites: {
+      titulo: "Trámites", sub: "Código, descripción y precio (S/)", segundos: 10,
+      items: [
+        { cod: "C11060032", nombre: "Servicios administrativos", precio: "17" },
+        { cod: "C11030001", nombre: "Autenticado de diploma de grado académico y/o título profesional", precio: "107" },
+        { cod: "C11050001", nombre: "Visado de documentos por hoja", precio: "13" },
+        { cod: "C11040001", nombre: "Fedatado de documento", precio: "3" },
+        { cod: "C11110001", nombre: "Constancia de graduación o titulación", precio: "33" },
+        { cod: "C11140005", nombre: "Duplicado de diploma de bachiller, por pérdida o deterioro (incluye porta diploma)", precio: "800" },
+        { cod: "PROVISIONADO", nombre: "Rectificación de nombres, apellidos o datos en el sistema", precio: "296" },
+        { cod: "C11060011", nombre: "Rectificación de datos en el diploma de bachiller o título profesional, ante la SUNEDU", precio: "58" },
+        { cod: "C11150005", nombre: "Emisión de diploma por rectificación administrativa de datos de grado o título", precio: "116" },
+        { cod: "C11160002", nombre: "Duplicado de carné universitario pregrado", precio: "60" },
+        { cod: "C31210001", nombre: "Duplicado de carné universitario - EPG", precio: "128" },
+        { cod: "PROVISIONADO", nombre: "Obtención de grado de bachiller", precio: "1,569" },
+        { cod: "C33170007", nombre: "Obtención de título profesional", precio: "2,880" },
+        { cod: "C11060009", nombre: "Copia certificada de resoluciones", precio: "22" },
+        { cod: "PROVISIONADO", nombre: "Derecho de graduación de maestría", precio: "4,593" },
+        { cod: "PROVISIONADO", nombre: "Derecho de graduación de doctorado", precio: "5,555" }
+      ]
+    },
+    /* Agenda: los datos de abajo son de EJEMPLO, reemplácelos con los reales. */
+    agenda: {
+      titulo: "Agenda telefónica", sub: "Secretarios académicos · llame al anexo", segundos: 10,
+      items: [
+        { facultad: "Facultad 1", nombre: "Nombre del secretario(a) académico(a)", tel: "000 000", anexo: "000" },
+        { facultad: "Facultad 2", nombre: "Nombre del secretario(a) académico(a)", tel: "000 000", anexo: "000" },
+        { facultad: "Facultad 3", nombre: "Nombre del secretario(a) académico(a)", tel: "000 000", anexo: "000" },
+        { facultad: "Facultad 4", nombre: "Nombre del secretario(a) académico(a)", tel: "000 000", anexo: "000" },
+        { facultad: "Facultad 5", nombre: "Nombre del secretario(a) académico(a)", tel: "000 000", anexo: "000" }
+      ]
+    }
   }
 };
 
@@ -200,88 +251,151 @@ var DATOS = {
     var cab = h('div', 'cabecera');
     cab.appendChild(h('div', 'num', num));
     var tt = h('div');
-    tt.appendChild(h('h2', '', titulo));
-    if (sub) tt.appendChild(h('p', '', sub));
+    var t = h('h2', '', titulo);
+    var s = h('p', '', sub);
+    tt.appendChild(t);
+    tt.appendChild(s);
     cab.appendChild(tt);
     var cuerpo = h('div', 'cuerpo');
     p.appendChild(cab);
     p.appendChild(cuerpo);
-    return { el: p, cuerpo: cuerpo };
+    return { el: p, cuerpo: cuerpo, h2: t, sub: s };
   }
 
-  // Lista que rota por páginas si hay más filas de las que caben
-  function paginar(cuerpo, items, porPagina, segundos, dibujar) {
+  /* Paginador: reparte las filas en páginas según el alto disponible y las rota solo.
+     grupos = [{ titulo, sub, items, dibujar(item, indice), segundos }] */
+  function paginar(panel, grupos, segundos) {
     var zona = h('div', 'zona');
     var puntos = h('div', 'puntos');
-    cuerpo.appendChild(zona);
-    cuerpo.appendChild(puntos);
-    var paginas = Math.max(1, Math.ceil(items.length / porPagina));
+    panel.cuerpo.appendChild(zona);
+    panel.cuerpo.appendChild(puntos);
+    var paginas = [];
     var actual = 0;
     var tmr = null;
 
-    function pintar() {
-      zona.innerHTML = '';
-      var desde = actual * porPagina;
-      items.slice(desde, desde + porPagina).forEach(function (it, i) {
-        zona.appendChild(dibujar(it, desde + i));
+    function medir() {
+      paginas = [];
+      grupos.forEach(function (g, gi) {
+        var pag = [];
+        zona.innerHTML = '';
+        g.items.forEach(function (it, i) {
+          zona.appendChild(g.dibujar(it, i));
+          var lleno = zona.clientHeight > 0 && zona.scrollHeight > zona.clientHeight + 1;
+          if (pag.length && lleno) {
+            paginas.push({ g: gi, items: pag });
+            pag = [];
+            zona.innerHTML = '';
+            zona.appendChild(g.dibujar(it, i));
+          }
+          pag.push({ it: it, i: i });
+        });
+        if (pag.length) paginas.push({ g: gi, items: pag });
       });
+      zona.innerHTML = '';
+    }
+
+    function pintar() {
+      var pg = paginas[actual];
+      var g = grupos[pg.g];
+      if (g.titulo !== undefined) panel.h2.textContent = g.titulo;
+      if (g.sub !== undefined) panel.sub.textContent = g.sub;
+      zona.innerHTML = '';
+      pg.items.forEach(function (e) { zona.appendChild(g.dibujar(e.it, e.i)); });
       puntos.innerHTML = '';
-      if (paginas > 1) {
-        for (var k = 0; k < paginas; k++) puntos.appendChild(h('div', 'punto-p' + (k === actual ? ' on' : '')));
+      if (paginas.length > 1) {
+        for (var k = 0; k < paginas.length; k++) puntos.appendChild(h('div', 'punto-p' + (k === actual ? ' on' : '')));
       }
     }
-    pintar();
-    if (paginas > 1) {
-      tmr = setInterval(function () {
+
+    function programar() {
+      var g = grupos[paginas[actual].g];
+      tmr = setTimeout(function () {
         zona.style.opacity = '0';
         setTimeout(function () {
-          actual = (actual + 1) % paginas;
+          actual = (actual + 1) % paginas.length;
           pintar();
           zona.style.opacity = '1';
+          programar();
         }, 400);
-      }, segundos * 1000);
+      }, (g.segundos || segundos || 10) * 1000);
     }
-    return function detener() { if (tmr) clearInterval(tmr); };
+
+    return {
+      iniciar: function () {
+        medir();
+        actual = 0;
+        if (!paginas.length) return;
+        pintar();
+        if (paginas.length > 1) programar();
+      },
+      detener: function () { if (tmr) clearTimeout(tmr); }
+    };
   }
 
   // ---------- Panel 1: Consejos Universitarios ----------
-  var detenerConsejos = null;
-  var panel1 = nuevoPanel(1, DATOS.consejos.titulo, DATOS.consejos.sub, DATOS.consejos.color);
+  var C = DATOS.consejos;
+  var panel1 = nuevoPanel(1, C.titulo, C.sub, C.color);
+  var paginador1 = null;
 
   function pintarConsejos() {
-    if (detenerConsejos) detenerConsejos();
+    if (paginador1) paginador1.detener();
     panel1.cuerpo.innerHTML = '';
     var ahora = new Date();
     var hoy0 = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
-    var lista = [];
-    DATOS.consejos.sesiones.forEach(function (s) {
+    var proximas = [];
+    var enProceso = [];
+    C.sesiones.forEach(function (s) {
       var p = s.fecha.split('-');
       var f = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
       var dias = Math.round((f.getTime() - hoy0.getTime()) / 86400000);
-      if (dias >= 0) lista.push({ f: f, dias: dias, tipo: s.tipo });
+      var e = { f: f, dias: dias, tipo: s.tipo, hecho: s.hecho, nota: s.nota };
+      if (dias >= 0) proximas.push(e);
+      else if (typeof s.hecho === 'number' && s.hecho < 3) enProceso.push(e);
     });
-    lista.sort(function (a, b) { return a.f.getTime() - b.f.getTime(); });
+    function porFecha(a, b) { return a.f.getTime() - b.f.getTime(); }
+    proximas.sort(porFecha);
+    enProceso.sort(porFecha);
+    var lista = proximas.concat(enProceso);
 
     if (!lista.length) {
       panel1.cuerpo.appendChild(h('div', 'vacio', 'Fechas por confirmar'));
       return;
     }
-    detenerConsejos = paginar(panel1.cuerpo, lista, 4, 10, function (it, i) {
-      var fila = h('div', 'sesion' + (i === 0 ? ' proxima' : ''));
-      var dia = h('div', 'dia');
-      dia.appendChild(h('b', '', it.f.getDate()));
-      dia.appendChild(h('span', '', MESES[it.f.getMonth()] + ' ' + it.f.getFullYear()));
-      var info = h('div', 'info');
-      info.appendChild(h('b', '', it.tipo));
-      var cuando = it.dias === 0 ? 'Hoy' : (it.dias === 1 ? 'Mañana' : 'Faltan ' + it.dias + ' días');
-      info.appendChild(h('span', '', cuando));
-      fila.appendChild(dia);
-      fila.appendChild(info);
-      return fila;
-    });
+    paginador1 = paginar(panel1, [{
+      items: lista,
+      dibujar: function (it) {
+        var proxima = it.dias >= 0;
+        var fila = h('div', 'sesion' + (proxima ? ' proxima' : ''));
+        var dia = h('div', 'dia');
+        dia.appendChild(h('b', '', it.f.getDate()));
+        var mes = MESES[it.f.getMonth()];
+        if (it.f.getFullYear() !== ahora.getFullYear()) mes += ' ' + it.f.getFullYear();
+        dia.appendChild(h('span', '', mes));
+        var info = h('div', 'info');
+        info.appendChild(h('b', '', it.tipo));
+        var txt;
+        if (proxima) {
+          var cuando = it.dias === 0 ? 'Hoy' : (it.dias === 1 ? 'Mañana' : 'Faltan ' + it.dias + ' días');
+          txt = 'Próxima sesión · ' + cuando;
+        } else {
+          txt = it.nota || C.estados[Math.min(it.hecho, C.estados.length - 1)];
+        }
+        info.appendChild(h('span', 'estado', txt));
+        if (!proxima) {
+          var pills = h('div', 'pills');
+          for (var k = 0; k < C.etapas.length; k++) {
+            var ok = k < it.hecho;
+            pills.appendChild(h('span', 'pill' + (ok ? ' ok' : ''), (ok ? '✓ ' : '○ ') + C.etapas[k]));
+          }
+          info.appendChild(pills);
+        }
+        fila.appendChild(dia);
+        fila.appendChild(info);
+        return fila;
+      }
+    }], 10);
+    paginador1.iniciar();
   }
-  pintarConsejos();
-  setInterval(pintarConsejos, 3600000); // se actualiza cada hora, así las fechas vencidas desaparecen solas
 
   // ---------- Paneles 2 a 5: líneas de tiempo ----------
   function panelLinea(L) {
@@ -294,9 +408,17 @@ var DATOS = {
     linea.appendChild(riel);
     L.pasos.forEach(function (s, i) {
       var paso = h('div', 'paso');
+      var abajo = (i % 2 === 0);              // pasos 1, 3, 5 debajo de la línea; 2, 4, 6 encima
+      var arriba = h('div', 'lado arriba');
+      var bajo = h('div', 'lado abajo');
+      var txt = h('div', 'txt' + (i === 0 ? ' ini' : (i === n - 1 ? ' fin' : '')));
+      txt.appendChild(h('b', '', s.t));
+      txt.appendChild(h('span', '', s.d));
+      if (abajo) { bajo.appendChild(h('div', 'tallo')); bajo.appendChild(txt); }
+      else { arriba.appendChild(txt); arriba.appendChild(h('div', 'tallo')); }
+      paso.appendChild(arriba);
       paso.appendChild(h('div', 'bola', i + 1));
-      paso.appendChild(h('b', '', s.t));
-      paso.appendChild(h('span', '', s.d));
+      paso.appendChild(bajo);
       linea.appendChild(paso);
     });
     p.cuerpo.appendChild(linea);
@@ -304,19 +426,44 @@ var DATOS = {
     return p.el;
   }
 
-  // ---------- Panel 6: Trámites ----------
-  var T = DATOS.tramites;
-  var panel6 = nuevoPanel(6, T.titulo, T.sub, T.color);
-  paginar(panel6.cuerpo, T.items, T.porPagina || 6, T.segundos || 12, function (it) {
-    var fila = h('div', 'tramite');
-    fila.appendChild(h('div', 'cod', it.cod));
-    var nom = h('div', 'nom');
-    nom.appendChild(h('b', '', it.nombre));
-    nom.appendChild(h('span', '', it.detalle));
-    fila.appendChild(nom);
-    fila.appendChild(h('div', 'precio', it.precio));
-    return fila;
-  });
+  // ---------- Panel 6: Trámites + Agenda telefónica ----------
+  var P6 = DATOS.panel6;
+  var panel6 = nuevoPanel(6, P6.tramites.titulo, P6.tramites.sub, P6.color);
+  var paginador6 = paginar(panel6, [
+    {
+      titulo: P6.tramites.titulo, sub: P6.tramites.sub, segundos: P6.tramites.segundos,
+      items: P6.tramites.items,
+      dibujar: function (it) {
+        var fila = h('div', 'tramite');
+        fila.appendChild(h('div', 'cod' + (it.cod === 'PROVISIONADO' ? ' prov' : ''), it.cod));
+        var nom = h('div', 'nom');
+        nom.appendChild(h('b', '', it.nombre));
+        if (it.detalle) nom.appendChild(h('span', '', it.detalle));
+        fila.appendChild(nom);
+        var precio = h('div', 'precio');
+        precio.appendChild(h('small', '', 'S/'));
+        precio.appendChild(document.createTextNode(it.precio));
+        fila.appendChild(precio);
+        return fila;
+      }
+    },
+    {
+      titulo: P6.agenda.titulo, sub: P6.agenda.sub, segundos: P6.agenda.segundos,
+      items: P6.agenda.items,
+      dibujar: function (it) {
+        var fila = h('div', 'contacto');
+        var nom = h('div', 'nom fac');
+        nom.appendChild(h('b', '', it.facultad));
+        nom.appendChild(h('span', '', it.nombre));
+        fila.appendChild(nom);
+        var tel = h('div', 'tel');
+        tel.appendChild(h('b', '', it.tel));
+        tel.appendChild(h('span', '', 'Anexo ' + it.anexo));
+        fila.appendChild(tel);
+        return fila;
+      }
+    }
+  ], 10);
 
   // ---------- Armado 3 x 2 ----------
   var f1 = h('div', 'fila');
@@ -329,6 +476,11 @@ var DATOS = {
   f2.appendChild(panel6.el);
   tablero.appendChild(f1);
   tablero.appendChild(f2);
+
+  // Las listas se miden cuando el tablero ya está en pantalla
+  pintarConsejos();
+  paginador6.iniciar();
+  setInterval(pintarConsejos, 3600000); // cada hora: las fechas vencidas desaparecen solas
 
   // ---------- Actualización automática ----------
   // Cada 60 s compara esta misma página con la versión publicada en GitHub;
