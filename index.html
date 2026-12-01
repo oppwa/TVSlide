@@ -7,6 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- SDK oficial de Facebook -->
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_LA/sdk.js#xfbml=1&version=v18.0"></script>
 <style>
   :root{
     --paper:#081a33;--paper-2:#15294a;--card:#0f2340;--ink:#eaf2fb;--ink-2:#bdd0e6;--ink-3:#8ea8c8;
@@ -110,8 +113,10 @@
   /* Video */
   .video{grid-column:4;grid-row:1 / 3;}
   .video .cuerpo{padding:.2rem .6rem .6rem;}
-  .vbox{flex:1;min-height:0;background:#000;border-radius:.25rem;overflow:hidden;}
-  .vbox iframe{width:100%;height:100%;border:0;display:block;}
+  .vbox{flex:1;min-height:0;background:#000;border-radius:.25rem;overflow:hidden;position:relative;}
+  .vbox .fb-video{width:100% !important;height:100% !important;}
+  .vbox .fb-video iframe{width:100% !important;height:100% !important;border:0;display:block;}
+
   /* Pie */
   .pie{display:flex;justify-content:space-between;align-items:center;padding:.5rem .3rem 0;margin-top:.6rem;
     border-top:.08rem solid var(--line);font-size:.75rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08rem;}
@@ -222,7 +227,6 @@ var DATOS = {
     sub: "Videos de la universidad",
     color: "#e05a4f",
     segundos: 60,
-    /* Agrega aquí más videos o reels públicos de la página; cada uno puede tener sus propios segundos */
     items: [
       { url: "https://www.facebook.com/reel/1766199897814234", segundos: 60 },
       { url: "https://www.facebook.com/reel/4711744659147914", segundos: 60 },
@@ -301,7 +305,7 @@ var DATOS = {
     return { el: p, cuerpo: cuerpo, h2: tt.querySelector('h2'), sub: tt.querySelector('p') };
   }
 
-  /* Paginador: reparte los elementos en páginas según el espacio disponible */
+  /* Paginador */
   function paginar(panel, grupos, segundos){
     var zona = h('div', 'zona'), puntos = h('div', 'puntos');
     panel.cuerpo.appendChild(zona); panel.cuerpo.appendChild(puntos);
@@ -451,31 +455,67 @@ var DATOS = {
     };
   }), 10);
 
-  /* ---------- Videos de Facebook (esquina derecha) ---------- */
+  /* ---------- 4. Video de Facebook (SDK oficial) ---------- */
   function panelVideo(){
     var V = DATOS.videos;
     var p = nuevoPanel("▶", V.titulo, V.sub, V.color, 'video');
     var box = h('div', 'vbox');
     p.cuerpo.appendChild(box);
+
     var i = 0;
+    var tmr = null;
+    var arrancado = false;
+
     function mostrar(){
+      if (!V.items.length) return;
       var it = V.items[i];
-      var w = Math.max(220, Math.floor(box.clientWidth));
-      var hh = Math.max(200, Math.floor(box.clientHeight));
+      var w = Math.max(220, Math.floor(box.clientWidth) || 400);
+      var hh = Math.max(200, Math.floor(box.clientHeight) || 600);
+
       box.innerHTML = '';
-      var f = document.createElement('iframe');
-      f.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(it.url) +
-              '&show_text=false&autoplay=true&mute=1&width=' + w + '&height=' + hh;
-      f.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
-      f.setAttribute('allowfullscreen', 'true');
-      f.setAttribute('scrolling', 'no');
-      box.appendChild(f);
-      setTimeout(function(){ i = (i + 1) % V.items.length; mostrar(); }, (it.segundos || V.segundos) * 1000);
+
+      var fbDiv = document.createElement('div');
+      fbDiv.className = 'fb-video';
+      fbDiv.setAttribute('data-href', it.url);
+      fbDiv.setAttribute('data-width', w);
+      fbDiv.setAttribute('data-height', hh);
+      fbDiv.setAttribute('data-show-text', 'false');
+      fbDiv.setAttribute('data-autoplay', 'true');
+      fbDiv.setAttribute('data-allowfullscreen', 'true');
+      fbDiv.setAttribute('data-mute', 'true');
+      box.appendChild(fbDiv);
+
+      if (window.FB && FB.XFBML) {
+        try { FB.XFBML.parse(box); } catch(e){}
+      }
+
+      if (tmr) clearTimeout(tmr);
+      tmr = setTimeout(function(){
+        i = (i + 1) % V.items.length;
+        mostrar();
+      }, (it.segundos || V.segundos) * 1000);
     }
-    return { el: p.el, iniciar: function(){ if (V.items.length) mostrar(); } };
+
+    return {
+      el: p.el,
+      iniciar: function(){
+        if (arrancado) return;
+        var esperar = setInterval(function(){
+          if (window.FB && FB.XFBML) {
+            clearInterval(esperar);
+            arrancado = true;
+            mostrar();
+          }
+        }, 400);
+        // Fallback: si el SDK no carga en 10 s, igual intentamos
+        setTimeout(function(){
+          if (!arrancado) { arrancado = true; mostrar(); }
+        }, 10000);
+      }
+    };
   }
 
-  /* ---------- Carné (ancho completo) ---------- */
+  /* ---------- 5. Carné ---------- */
   function panelCarne(){
     var K = DATOS.carne;
     var p = nuevoPanel("★", K.titulo, K.sub, K.color, 'carne');
@@ -500,7 +540,7 @@ var DATOS = {
     return p.el;
   }
 
-  /* ---------- Armado: [Consejos][Trámites][Agenda] / [Carné] ---------- */
+  /* ---------- Armado ---------- */
   grid.appendChild(panel1.el);
   grid.appendChild(panelT.el);
   grid.appendChild(panelA.el);
@@ -514,7 +554,7 @@ var DATOS = {
   paginadorA.iniciar();
   setInterval(pintarConsejos, 3600000);
 
-  /* ---------- Auto-recarga ---------- */
+  /* Auto-recarga */
   var base = null;
   function vigilar(){
     fetch(location.href.split('#')[0].split('?')[0] + '?t=' + Date.now(), { cache: 'no-store' })
