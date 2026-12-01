@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#faf8f4;--paper-2:#f3efe7;--ink:#1c1a17;--ink-2:#4a463f;--ink-3:#7a746a;
-    --line:#e2dccf;--line-2:#cfc7b7;--accent:#8a6d3b;--green:#3f7d5a;--red:#a8453a;
-    --orange:#b0662f;--yellow:#b58a1f;
+    --paper:#f4f8fc;--paper-2:#e6eff8;--ink:#0d2a52;--ink-2:#34527a;--ink-3:#6b83a3;
+    --line:#d3e1ef;--line-2:#b3cbe2;--accent:#0b4f9c;--green:#1f9d8b;--red:#c0392b;
+    --orange:#2a84c6;--yellow:#e0a800;
   }
   *{box-sizing:border-box;}
   html{font-size:1vw;}
@@ -27,11 +27,10 @@
 
   /* Cabecera */
   .topbar{display:flex;align-items:flex-end;justify-content:space-between;
-    padding:0 .2rem .7rem;border-bottom:.15rem solid var(--ink);margin-bottom:.8rem;}
+    padding:0 .2rem .7rem;border-bottom:.15rem solid #0b4f9c;margin-bottom:.8rem;}
   .marca{display:flex;align-items:center;gap:1rem;}
-  .sello{width:3.8rem;height:3.8rem;border-radius:50%;background:var(--ink);color:var(--paper);
-    display:flex;align-items:center;justify-content:center;
-    font-family:"Source Serif 4",serif;font-weight:700;font-size:1.05rem;}
+  .sello{padding:.1rem 1rem .1rem 0;border-right:.18rem solid #2a9fd8;color:#0b4f9c;
+    font-family:"Source Serif 4",serif;font-weight:700;font-size:1.9rem;letter-spacing:.06rem;line-height:1;}
   .marca h1{font-family:"Source Serif 4",serif;font-weight:600;font-size:2.1rem;margin:0;line-height:1;}
   .marca p{margin:.25rem 0 0;font-size:.85rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.12rem;font-weight:500;}
   .meta{text-align:right;font-size:.85rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1rem;}
@@ -41,7 +40,7 @@
   .grid{flex:1;min-height:0;display:grid;
     grid-template-columns:1fr 1.45fr 1fr;grid-template-rows:1.7fr 1fr;gap:.8rem;}
   .panel{background:#fff;border:.08rem solid var(--line);border-top:.35rem solid var(--c,var(--accent));
-    display:flex;flex-direction:column;overflow:hidden;min-height:0;box-shadow:0 .12rem .5rem rgba(30,25,15,.04);}
+    display:flex;flex-direction:column;overflow:hidden;min-height:0;box-shadow:0 .12rem .5rem rgba(13,42,82,.06);}
   .cabecera{display:flex;align-items:flex-start;gap:.8rem;padding:.8rem 1rem .5rem;}
   .num{flex:none;width:2.6rem;height:2.6rem;background:var(--c,var(--accent));color:#fff;
     font-family:"Source Serif 4",serif;font-weight:700;font-size:1.35rem;line-height:2.6rem;text-align:center;border-radius:.15rem;}
@@ -56,7 +55,7 @@
   /* Consejos */
   .sesion{display:flex;align-items:center;gap:.75rem;padding:.6rem .65rem;margin-bottom:.4rem;
     background:var(--paper-2);border-left:.25rem solid transparent;}
-  .sesion.proxima{background:linear-gradient(90deg,#fdf3dc,#faf8f4);border-left-color:var(--c,var(--accent));}
+  .sesion.proxima{background:linear-gradient(90deg,#dcedfb,#f4f8fc);border-left-color:var(--c,var(--accent));}
   .dia{flex:none;width:3.3rem;text-align:center;font-family:"Source Serif 4",serif;}
   .dia b{display:block;font-size:1.9rem;line-height:1;font-weight:700;}
   .dia span{font-size:.75rem;text-transform:uppercase;letter-spacing:.06rem;color:var(--ink-3);}
@@ -90,7 +89,7 @@
   .tel span{font-size:.66rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06rem;}
 
   /* Carné */
-  .carne{grid-column:1 / -1;background:linear-gradient(135deg,#fff 0%,#fdf8ec 60%,#f8f1de 100%);}
+  .carne{grid-column:1 / -1;background:linear-gradient(135deg,#fff 0%,#eef6fd 60%,#dfecf9 100%);}
   .carne-bloques{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;height:100%;align-items:stretch;}
   .carne-bloque{background:#fff;border:.08rem solid var(--line);padding:.6rem .75rem;
     border-left:.22rem solid var(--yellow);display:flex;flex-direction:column;gap:.35rem;min-width:0;}
@@ -140,7 +139,7 @@ var DATOS = {
   consejos: {
     titulo: "Consejos Universitarios",
     sub: "Próximas sesiones y estado de diplomas",
-    color: "#8a6d3b",
+    color: "#0b4f9c",
     etapas: ["En facultad", "Enviado SUNEDU", "Registro SUNEDU"],
     estados: [
       "En proceso · falta entregar a facultad",
@@ -159,7 +158,7 @@ var DATOS = {
   tramites: {
     titulo: "Trámites",
     sub: "Código, descripción y precio (S/)",
-    color: "#a8453a",
+    color: "#2a9fd8",
     segundos: 10,
     items: [
       { cod: "C11060032", nombre: "Servicios administrativos", precio: "17" },
@@ -182,27 +181,33 @@ var DATOS = {
   },
   agenda: {
     titulo: "Agenda telefónica",
-    sub: "Secretarías académicas y filiales · 084-605000",
-    color: "#3a5f8a",
+    sub: "Central 084-605000 · Operadora anexo 1100",
+    color: "#14326b",
     segundos: 10,
     secciones: [
       {
-        titulo: "Secretarías académicas", sub: "Facultades y Posgrado",
+        titulo: "Nuestra oficina", sub: "Consultas sobre grados y títulos",
         items: [
-          { facultad: "Ciencias de la Salud", nombre: "Secretaría Académica", anexo: "3101" },
-          { facultad: "Ciencias Económicas, Administrativas y Contables", nombre: "Secretaría Académica", anexo: "—" },
-          { facultad: "Ciencias Jurídicas, Contables y Sociales", nombre: "Secretaría Académica", anexo: "—" },
-          { facultad: "Ingeniería y Arquitectura", nombre: "Secretaría Académica", anexo: "—" },
-          { facultad: "Educación y Ciencias de la Comunicación", nombre: "Secretaría Académica", anexo: "—" },
-          { facultad: "Escuela de Posgrado", nombre: "Dirección de Posgrado", anexo: "—" }
+          { facultad: "Oficina de Grados y Títulos", nombre: "Atención al estudiante y egresado", anexo: "1616" }
         ]
       },
       {
-        titulo: "Filiales", sub: "Anexos directos",
+        titulo: "Secretarías académicas", sub: "Facultades y Posgrado",
         items: [
-          { facultad: "Filial Quillabamba", nombre: "Dirección / Secretaría / Biblioteca", anexo: "8201 · 8200 · 8210" },
-          { facultad: "Filial Puerto Maldonado", nombre: "Secretaría / Coordinación / Biblioteca", anexo: "8100 · 8101 · 8110" },
-          { facultad: "Filial Sicuani", nombre: "Dirección / Secretaría / Mesa de partes", anexo: "8301 · 8300 · 8302" }
+          { facultad: "Ingeniería y Arquitectura", nombre: "Secretaría Académica", anexo: "1401" },
+          { facultad: "Ciencias Administrativas y Contables", nombre: "Secretaría Académica", anexo: "1519" },
+          { facultad: "Derecho y Ciencia Política", nombre: "Secretaría de Facultad", anexo: "1136" },
+          { facultad: "Ciencias y Humanidades", nombre: "Secretaría Académica", anexo: "2152" },
+          { facultad: "Ciencias de la Salud", nombre: "Secretaría Académica", anexo: "3101" },
+          { facultad: "Escuela de Posgrado (Bancopata)", nombre: "Secretaría Académica EPG", anexo: "1705" }
+        ]
+      },
+      {
+        titulo: "Filiales", sub: "Secretarías de filial",
+        items: [
+          { facultad: "Filial Quillabamba", nombre: "Secretaría", anexo: "8200" },
+          { facultad: "Filial Puerto Maldonado", nombre: "Secretaría", anexo: "8100" },
+          { facultad: "Filial Sicuani", nombre: "Secretaría", anexo: "8300" }
         ]
       }
     ]
@@ -210,7 +215,7 @@ var DATOS = {
   carne: {
     titulo: "Carné Universitario 2026-II",
     sub: "Convocatoria oficial · Pregrado",
-    color: "#b58a1f",
+    color: "#e0a800",
     bloques: [
       { tipo: "cerrado", tag: "Cerrado", titulo: "Solicitud de carné 2026-II",
         texto: "La solicitud se realizó mediante el <b>ERP University</b> del estudiante.",
