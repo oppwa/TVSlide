@@ -223,25 +223,20 @@ var DATOS = {
     ]
   },
   videos: {
-    titulo: "UANDINA en Facebook",
-    sub: "Videos de la universidad",
+    titulo: "UANDINA en TV",
+    sub: "Videos institucionales",
     color: "#e05a4f",
-    segundos: 60,
+    segundos: 60, // Tiempo máximo de respaldo si un video no dispara 'ended'
     items: [
-      { url: "https://www.facebook.com/reel/1766199897814234", segundos: 60 },
-      { url: "https://www.facebook.com/reel/4711744659147914", segundos: 60 },
-      { url: "https://www.facebook.com/reel/1451873420447486", segundos: 60 },
-      { url: "https://www.facebook.com/reel/1135216806154131", segundos: 60 },
-      { url: "https://www.facebook.com/reel/1484563490262673", segundos: 60 },
-      { url: "https://www.facebook.com/reel/1691327515919038", segundos: 60 },
-      { url: "https://www.facebook.com/reel/3580860012063353", segundos: 60 },
-      { url: "https://www.facebook.com/reel/2191258371739038", segundos: 60 },
-      { url: "https://www.facebook.com/reel/1405482311759456", segundos: 60 },
-      { url: "https://www.facebook.com/reel/1802588931160681", segundos: 60 },
-      { url: "https://www.facebook.com/reel/1697477607978296", segundos: 60 },
-      { url: "https://www.facebook.com/reel/1828567335245825", segundos: 60 },
-      { url: "https://www.facebook.com/reel/2125774284695954", segundos: 60 },
-      { url: "https://www.facebook.com/reel/1389331133311656", segundos: 60 }
+      { src: "./UAndina1.mp4" },
+      { src: "./UAndina2.mp4" },
+      { src: "./Uandina3.mp4" },
+      { src: "./Uandina4.mp4" },
+      { src: "./Uandina5.mp4" },
+      { src: "./Uandina6.mp4" },
+      { src: "./Uandina7.mp4" },
+      { src: "./Uandina9.mp4" },
+      { src: "./Uandina10.mp4" }
     ]
   },
   carne: {
@@ -455,7 +450,7 @@ var DATOS = {
     };
   }), 10);
 
- /* ---------- 4. Video de Facebook (Iframe directo) ---------- */
+ /* ---------- 4. Video MP4 (Autoplay en TV) ---------- */
   function panelVideo(){
     var V = DATOS.videos;
     var p = nuevoPanel("▶", V.titulo, V.sub, V.color, 'video');
@@ -465,34 +460,52 @@ var DATOS = {
     var i = 0;
     var tmr = null;
 
+    function siguiente(){
+      if (tmr) clearTimeout(tmr);
+      i = (i + 1) % V.items.length;
+      mostrar();
+    }
+
     function mostrar(){
       if (!V.items.length) return;
       var it = V.items[i];
-      var w = Math.max(220, Math.floor(box.clientWidth) || 400);
-      var hh = Math.max(200, Math.floor(box.clientHeight) || 600);
+      if (tmr) clearTimeout(tmr);
 
       box.innerHTML = '';
 
-      var src = 'https://www.facebook.com/plugins/video.php?href=' +
-        encodeURIComponent(it.url) +
-        '&show_text=false&autoplay=1&mute=1&width=' + w;
+      var vid = document.createElement('video');
+      vid.src = it.src;
+      vid.autoplay = true;
+      vid.muted = true;
+      vid.defaultMuted = true;
+      vid.playsInline = true;
+      vid.setAttribute('playsinline', '');
+      vid.setAttribute('webkit-playsinline', '');
+      vid.controls = false;
+      vid.preload = 'auto';
+      vid.style.width = '100%';
+      vid.style.height = '100%';
+      vid.style.objectFit = 'cover'; // o 'contain' si prefieres ver bordes negros sin recortar
+      vid.style.display = 'block';
 
-      var iframe = document.createElement('iframe');
-      iframe.src = src;
-      iframe.width = w;
-      iframe.height = hh;
-      iframe.style.border = '0';
-      iframe.style.width = '100%';
-      iframe.style.height = '100%';
-      iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
-      iframe.allowFullscreen = true;
-      box.appendChild(iframe);
+      vid.addEventListener('ended', siguiente);
+      vid.addEventListener('error', function(){
+        tmr = setTimeout(siguiente, 3000);
+      });
 
-      if (tmr) clearTimeout(tmr);
-      tmr = setTimeout(function(){
-        i = (i + 1) % V.items.length;
-        mostrar();
-      }, (it.segundos || V.segundos) * 1000);
+      box.appendChild(vid);
+
+      // Intento explícito de reproducción para navegadores de TV
+      var promesaPlay = vid.play();
+      if (promesaPlay && typeof promesaPlay.catch === 'function') {
+        promesaPlay.catch(function(){
+          vid.muted = true;
+          vid.play().catch(function(){});
+        });
+      }
+
+      var maxSeg = it.segundos || V.segundos || 60;
+      tmr = setTimeout(siguiente, maxSeg * 1000);
     }
 
     return {
