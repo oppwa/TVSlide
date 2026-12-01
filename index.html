@@ -3,328 +3,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oficina de Grados y Títulos — UAC</title>
+<title>Oficina de Grados y Títulos — UANDINA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#faf8f4;
-    --paper-2:#f3efe7;
-    --ink:#1c1a17;
-    --ink-2:#4a463f;
-    --ink-3:#7a746a;
-    --line:#e2dccf;
-    --line-2:#cfc7b7;
-    --accent:#8a6d3b;      /* dorado institucional */
-    --accent-2:#b08a3e;
-    --green:#3f7d5a;
-    --blue:#3a5f8a;
-    --red:#a8453a;
-    --orange:#b0662f;
-    --violet:#6b4a8a;
-    --yellow:#b58a1f;
+    --paper:#faf8f4;--paper-2:#f3efe7;--ink:#1c1a17;--ink-2:#4a463f;--ink-3:#7a746a;
+    --line:#e2dccf;--line-2:#cfc7b7;--accent:#8a6d3b;--green:#3f7d5a;--red:#a8453a;
+    --orange:#b0662f;--yellow:#b58a1f;
   }
   *{box-sizing:border-box;}
   html{font-size:1vw;}
-  html,body{
-    margin:0;height:100%;overflow:hidden;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:"IBM Plex Sans",Arial,sans-serif;
-    cursor:none;
-  }
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);
+    font-family:"IBM Plex Sans",Arial,sans-serif;cursor:none;}
   body{display:flex;align-items:center;justify-content:center;}
 
-  /* ===== Escenario 16:9 ===== */
   #tablero{
-    width:100rem;height:56.25rem;
-    padding:1.1rem 1.3rem 1rem;
-    display:flex;flex-direction:column;
-    background:
-      radial-gradient(120% 90% at 0% 0%, #ffffff 0%, var(--paper) 45%, var(--paper-2) 100%);
-    position:relative;
-  }
-  #tablero::before{
-    content:"";position:absolute;inset:0;
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:4rem 4rem;
-    opacity:.18;pointer-events:none;
+    width:100rem;height:56.25rem;padding:1.1rem 1.4rem .9rem;
+    display:flex;flex-direction:column;position:relative;
+    background:radial-gradient(120% 90% at 0% 0%,#fff 0%,var(--paper) 45%,var(--paper-2) 100%);
   }
 
-  /* ===== Cabecera superior ===== */
-  .topbar{
-    display:flex;align-items:flex-end;justify-content:space-between;
-    padding:0 .2rem .7rem;border-bottom:.15rem solid var(--ink);
-    margin-bottom:.7rem;position:relative;z-index:1;
-  }
+  /* Cabecera */
+  .topbar{display:flex;align-items:flex-end;justify-content:space-between;
+    padding:0 .2rem .7rem;border-bottom:.15rem solid var(--ink);margin-bottom:.8rem;}
   .marca{display:flex;align-items:center;gap:1rem;}
-  .sello{
-    width:3.6rem;height:3.6rem;border-radius:50%;
-    background:var(--ink);color:var(--paper);
+  .sello{width:3.8rem;height:3.8rem;border-radius:50%;background:var(--ink);color:var(--paper);
     display:flex;align-items:center;justify-content:center;
-    font-family:"Source Serif 4",serif;font-weight:700;font-size:1.4rem;
-    letter-spacing:.02rem;
-  }
-  .marca h1{
-    font-family:"Source Serif 4",serif;font-weight:600;
-    font-size:1.9rem;margin:0;line-height:1;letter-spacing:-.01rem;
-  }
-  .marca p{
-    margin:.25rem 0 0;font-size:.85rem;color:var(--ink-3);
-    text-transform:uppercase;letter-spacing:.12rem;font-weight:500;
-  }
-  .topbar .meta{
-    text-align:right;font-size:.85rem;color:var(--ink-3);
-    text-transform:uppercase;letter-spacing:.1rem;
-  }
-  .topbar .meta b{display:block;color:var(--ink);font-size:1.05rem;letter-spacing:.02rem;}
+    font-family:"Source Serif 4",serif;font-weight:700;font-size:1.05rem;}
+  .marca h1{font-family:"Source Serif 4",serif;font-weight:600;font-size:2.1rem;margin:0;line-height:1;}
+  .marca p{margin:.25rem 0 0;font-size:.85rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.12rem;font-weight:500;}
+  .meta{text-align:right;font-size:.85rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1rem;}
+  .meta b{display:block;color:var(--ink);font-size:1.6rem;font-family:"Source Serif 4",serif;letter-spacing:.02rem;}
 
-  /* ===== Rejilla principal ===== */
-  .grid{
-    flex:1;min-height:0;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    grid-template-rows:1fr 1fr;
-    gap:.75rem;position:relative;z-index:1;
-  }
-  @media (min-aspect-ratio:16/9){
-    .grid{grid-template-columns:repeat(3,1fr);}
-  }
-
-  .panel{
-    background:#fff;
-    border:.08rem solid var(--line);
-    border-top:.35rem solid var(--c,var(--accent));
-    display:flex;flex-direction:column;
-    overflow:hidden;position:relative;
-    box-shadow:0 .15rem .6rem rgba(30,25,15,.04);
-  }
-  .panel.destacado{
-    grid-column:span 2;
-    background:linear-gradient(135deg,#fff 0%, #fbf6ea 100%);
-  }
-
-  .cabecera{
-    display:flex;align-items:flex-start;gap:.8rem;
-    padding:.85rem 1rem .55rem;
-  }
-  .num{
-    flex:none;width:2.6rem;height:2.6rem;
-    background:var(--c,var(--accent));color:#fff;
-    font-family:"Source Serif 4",serif;font-weight:700;
-    font-size:1.35rem;line-height:2.6rem;text-align:center;
-    border-radius:.15rem;
-  }
-  .cabecera h2{
-    margin:0;font-family:"Source Serif 4",serif;
-    font-weight:600;font-size:1.35rem;line-height:1.1;
-    letter-spacing:-.005rem;color:var(--ink);
-  }
-  .cabecera p{
-    margin:.2rem 0 0;font-size:.82rem;color:var(--ink-3);
-    letter-spacing:.02rem;
-  }
-  .cuerpo{
-    flex:1;min-height:0;padding:.25rem 1rem .75rem;
-    display:flex;flex-direction:column;
-  }
-
-  /* ===== Paginador ===== */
+  /* Rejilla: 3 columnas arriba, carné abajo */
+  .grid{flex:1;min-height:0;display:grid;
+    grid-template-columns:1fr 1.45fr 1fr;grid-template-rows:1.7fr 1fr;gap:.8rem;}
+  .panel{background:#fff;border:.08rem solid var(--line);border-top:.35rem solid var(--c,var(--accent));
+    display:flex;flex-direction:column;overflow:hidden;min-height:0;box-shadow:0 .12rem .5rem rgba(30,25,15,.04);}
+  .cabecera{display:flex;align-items:flex-start;gap:.8rem;padding:.8rem 1rem .5rem;}
+  .num{flex:none;width:2.6rem;height:2.6rem;background:var(--c,var(--accent));color:#fff;
+    font-family:"Source Serif 4",serif;font-weight:700;font-size:1.35rem;line-height:2.6rem;text-align:center;border-radius:.15rem;}
+  .cabecera h2{margin:0;font-family:"Source Serif 4",serif;font-weight:600;font-size:1.5rem;line-height:1.1;}
+  .cabecera p{margin:.2rem 0 0;font-size:.85rem;color:var(--ink-3);line-height:1.25;}
+  .cuerpo{flex:1;min-height:0;padding:.2rem 1rem .7rem;display:flex;flex-direction:column;}
   .zona{flex:1;min-height:0;overflow:hidden;transition:opacity .35s ease;}
-  .puntos{display:flex;justify-content:center;gap:.3rem;padding-top:.4rem;min-height:.7rem;}
+  .puntos{display:flex;justify-content:center;gap:.3rem;padding-top:.4rem;min-height:.75rem;}
   .punto-p{width:.5rem;height:.5rem;border-radius:50%;background:var(--line-2);}
   .punto-p.on{background:var(--c,var(--accent));}
 
-  /* ===== Panel 1: Consejos ===== */
-  .sesion{
-    display:flex;align-items:center;gap:.75rem;
-    padding:.55rem .65rem;margin-bottom:.4rem;
-    background:var(--paper-2);border-left:.25rem solid transparent;
-    transition:background .2s;
-  }
-  .sesion.proxima{
-    background:linear-gradient(90deg,#fdf3dc,#faf8f4);
-    border-left-color:var(--c,var(--accent));
-  }
-  .dia{
-    flex:none;width:3.2rem;text-align:center;
-    font-family:"Source Serif 4",serif;color:var(--ink);
-  }
-  .dia b{display:block;font-size:1.7rem;line-height:1;font-weight:700;}
-  .dia span{font-size:.72rem;text-transform:uppercase;letter-spacing:.06rem;color:var(--ink-3);}
+  /* Consejos */
+  .sesion{display:flex;align-items:center;gap:.75rem;padding:.6rem .65rem;margin-bottom:.4rem;
+    background:var(--paper-2);border-left:.25rem solid transparent;}
+  .sesion.proxima{background:linear-gradient(90deg,#fdf3dc,#faf8f4);border-left-color:var(--c,var(--accent));}
+  .dia{flex:none;width:3.3rem;text-align:center;font-family:"Source Serif 4",serif;}
+  .dia b{display:block;font-size:1.9rem;line-height:1;font-weight:700;}
+  .dia span{font-size:.75rem;text-transform:uppercase;letter-spacing:.06rem;color:var(--ink-3);}
   .info{flex:1;min-width:0;}
-  .info b{display:block;font-size:.92rem;font-weight:600;color:var(--ink);}
-  .estado{display:block;font-size:.78rem;color:var(--orange);margin-top:.1rem;}
+  .info b{display:block;font-size:1rem;font-weight:600;}
+  .estado{display:block;font-size:.85rem;color:var(--orange);margin-top:.1rem;}
   .proxima .estado{color:var(--accent);font-weight:500;}
   .pills{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.35rem;}
-  .pill{
-    font-size:.66rem;padding:.12rem .4rem;white-space:nowrap;
-    border:.08rem solid var(--line-2);color:var(--ink-3);
-    border-radius:.15rem;background:#fff;
-  }
+  .pill{font-size:.7rem;padding:.12rem .4rem;white-space:nowrap;border:.08rem solid var(--line-2);
+    color:var(--ink-3);border-radius:.15rem;background:#fff;}
   .pill.ok{background:var(--green);border-color:var(--green);color:#fff;font-weight:600;}
-  .vacio{font-family:"Source Serif 4",serif;font-style:italic;font-size:1.1rem;color:var(--ink-3);padding:2rem 0;text-align:center;}
+  .vacio{font-family:"Source Serif 4",serif;font-style:italic;font-size:1.1rem;color:var(--ink-3);padding:1.5rem 0;text-align:center;}
 
-  /* ===== Paneles línea de tiempo ===== */
-  .linea{position:relative;display:flex;margin-top:.4rem;}
-  .riel{position:absolute;top:7.35rem;height:.12rem;background:var(--c,var(--accent));opacity:.55;}
-  .paso{flex:1;min-width:0;position:relative;}
-  .lado{height:6.4rem;display:flex;flex-direction:column;}
-  .arriba{justify-content:flex-end;}
-  .abajo{justify-content:flex-start;}
-  .tallo{flex:none;width:.1rem;height:.85rem;background:var(--c,var(--accent));opacity:.55;margin:0 auto;}
-  .txt{flex:none;width:180%;margin-left:-40%;text-align:center;}
-  .txt.ini{margin-left:0;text-align:left;}
-  .txt.fin{margin-left:-80%;text-align:right;}
-  .txt b{display:block;font-family:"Source Serif 4",serif;font-weight:600;font-size:.88rem;line-height:1.15;margin-bottom:.2rem;color:var(--ink);}
-  .txt span{display:block;font-size:.74rem;line-height:1.25;color:var(--ink-3);}
-  .bola{
-    position:relative;z-index:1;width:2rem;height:2rem;margin:0 auto;
-    border-radius:50%;background:var(--c,var(--accent));color:#fff;
-    font:600 .95rem/2rem "IBM Plex Sans",sans-serif;text-align:center;
-  }
-  .nota{
-    margin-top:auto;padding-top:.55rem;border-top:.08rem solid var(--line);
-    font-size:.78rem;color:var(--ink-2);font-style:italic;
-  }
-
-  /* ===== Panel Trámites / Agenda ===== */
-  .tramite,.contacto{
-    display:flex;align-items:center;gap:.55rem;
-    padding:.38rem .3rem;border-bottom:.08rem solid var(--line);
-  }
-  .cod{
-    flex:none;width:5.4rem;font-weight:600;font-size:.78rem;
-    color:var(--c,var(--accent));letter-spacing:.01rem;
-  }
-  .cod.prov{font-size:.62rem;color:var(--ink-3);font-weight:500;font-style:italic;}
+  /* Trámites */
+  .tramite{display:flex;align-items:center;gap:.7rem;padding:.42rem .3rem;border-bottom:.08rem solid var(--line);}
+  .cod{flex:none;width:6.2rem;font-weight:600;font-size:.82rem;color:var(--c,var(--accent));}
+  .cod.prov{font-size:.66rem;color:var(--ink-3);font-weight:500;font-style:italic;}
   .nom{flex:1;min-width:0;}
-  .nom b{display:block;font-size:.84rem;line-height:1.2;font-weight:500;color:var(--ink);}
-  .nom span{display:block;font-size:.74rem;line-height:1.2;color:var(--ink-3);}
-  .precio{
-    flex:none;min-width:5rem;text-align:right;color:var(--c,var(--accent));
-    font-family:"Source Serif 4",serif;font-weight:600;font-size:1.25rem;
-  }
-  .precio small{font-size:.75rem;margin-right:.2rem;font-weight:400;}
-  .contacto{padding:.5rem .3rem;}
-  .nom.fac b{font-size:.95rem;font-weight:600;}
-  .tel{flex:none;text-align:right;}
-  .tel b{display:block;font-family:"Source Serif 4",serif;font-weight:600;font-size:1.2rem;color:var(--c,var(--accent));}
-  .tel span{font-size:.75rem;color:var(--ink-2);}
+  .nom b{display:block;font-size:.92rem;line-height:1.2;font-weight:500;}
+  .nom span{display:block;font-size:.75rem;line-height:1.2;color:var(--ink-3);}
+  .precio{flex:none;min-width:5.2rem;text-align:right;color:var(--c,var(--accent));
+    font-family:"Source Serif 4",serif;font-weight:600;font-size:1.4rem;}
+  .precio small{font-size:.8rem;margin-right:.15rem;font-weight:400;}
 
-  /* ===== Panel Carné Universitario (destacado) ===== */
-  .carne{
-    grid-column:span 2;
-    background:linear-gradient(135deg,#fff 0%,#fdf8ec 60%,#f8f1de 100%);
-    border-top-color:var(--yellow);
-  }
-  .carne .cabecera{padding-bottom:.4rem;}
-  .carne .num{background:var(--yellow);}
-  .carne-grid{
-    display:grid;grid-template-columns:1.35fr 1fr;
-    gap:1rem;align-items:stretch;height:100%;
-  }
-  .carne-info{display:flex;flex-direction:column;gap:.6rem;}
-  .carne-bloque{
-    background:#fff;border:.08rem solid var(--line);
-    padding:.55rem .75rem;border-left:.22rem solid var(--yellow);
-  }
+  /* Agenda */
+  .contacto{display:flex;align-items:center;gap:.6rem;padding:.55rem .3rem;border-bottom:.08rem solid var(--line);}
+  .contacto .nom b{font-size:.95rem;font-weight:600;}
+  .contacto .nom span{font-size:.78rem;}
+  .tel{flex:none;text-align:right;min-width:4rem;}
+  .tel b{display:block;font-family:"Source Serif 4",serif;font-weight:700;font-size:1.2rem;color:var(--c,var(--accent));line-height:1.1;}
+  .tel span{font-size:.66rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06rem;}
+
+  /* Carné */
+  .carne{grid-column:1 / -1;background:linear-gradient(135deg,#fff 0%,#fdf8ec 60%,#f8f1de 100%);}
+  .carne-bloques{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;height:100%;align-items:stretch;}
+  .carne-bloque{background:#fff;border:.08rem solid var(--line);padding:.6rem .75rem;
+    border-left:.22rem solid var(--yellow);display:flex;flex-direction:column;gap:.35rem;min-width:0;}
   .carne-bloque.cerrado{border-left-color:var(--red);}
   .carne-bloque.proximo{border-left-color:var(--green);}
-  .carne-bloque h3{
-    margin:0 0 .2rem;font-family:"Source Serif 4",serif;
-    font-size:.92rem;font-weight:600;color:var(--ink);
-    display:flex;align-items:center;gap:.4rem;
-  }
-  .tag{
-    font-family:"IBM Plex Sans",sans-serif;
-    font-size:.6rem;text-transform:uppercase;letter-spacing:.08rem;
-    padding:.1rem .35rem;border-radius:.15rem;font-weight:600;
-  }
-  .tag.abierto{background:var(--green);color:#fff;}
+  .carne-bloque h3{margin:0;font-family:"Source Serif 4",serif;font-size:1rem;font-weight:600;
+    display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;line-height:1.15;}
+  .tag{font-family:"IBM Plex Sans",sans-serif;font-size:.6rem;text-transform:uppercase;letter-spacing:.07rem;
+    padding:.1rem .35rem;border-radius:.15rem;font-weight:600;white-space:nowrap;}
   .tag.cerrado{background:var(--red);color:#fff;}
-  .tag.proximo{background:var(--yellow);color:#fff;}
-  .carne-bloque p{margin:0;font-size:.78rem;line-height:1.35;color:var(--ink-2);}
+  .tag.proximo{background:var(--green);color:#fff;}
+  .carne-bloque p{margin:0;font-size:.8rem;line-height:1.3;color:var(--ink-2);}
   .carne-bloque b{color:var(--ink);font-weight:600;}
-  .fechas{
-    display:flex;align-items:center;gap:.45rem;margin-top:.35rem;
-    font-family:"Source Serif 4",serif;font-weight:600;font-size:1rem;color:var(--ink);
-  }
+  .fechas{display:flex;align-items:center;gap:.35rem;margin-top:auto;font-family:"Source Serif 4",serif;font-weight:600;flex-wrap:wrap;}
   .fechas .guion{color:var(--ink-3);font-weight:400;}
-  .fechas .bloque{
-    background:var(--paper-2);padding:.15rem .5rem;border-radius:.15rem;
-    font-size:.92rem;color:var(--ink);
-  }
-  .carne-qr{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    background:#fff;border:.08rem solid var(--line);padding:.7rem;
-    text-align:center;gap:.5rem;
-  }
-  .carne-qr .qr{
-    width:9.5rem;height:9.5rem;background:#fff;
-    display:flex;align-items:center;justify-content:center;
-    border:.12rem solid var(--ink);
-  }
-  .carne-qr .qr img{width:100%;height:100%;display:block;}
-  .carne-qr p{
-    margin:0;font-size:.72rem;color:var(--ink-3);line-height:1.3;
-    text-transform:uppercase;letter-spacing:.06rem;
-  }
-  .carne-qr p b{display:block;color:var(--ink);font-size:.78rem;margin-bottom:.15rem;}
-  .carne-qr .url{
-    font-family:"IBM Plex Sans",sans-serif;
-    font-size:.62rem;color:var(--ink-3);word-break:break-all;
-    max-width:9.5rem;line-height:1.25;
-  }
+  .fechas .bloque{background:var(--paper-2);padding:.12rem .45rem;border-radius:.15rem;font-size:.88rem;}
 
-  /* ===== Pie ===== */
-  .pie{
-    display:flex;justify-content:space-between;align-items:center;
-    padding:.5rem .3rem 0;margin-top:.6rem;
-    border-top:.08rem solid var(--line);
-    font-size:.72rem;color:var(--ink-3);
-    text-transform:uppercase;letter-spacing:.08rem;
-    position:relative;z-index:1;
-  }
+  /* Pie */
+  .pie{display:flex;justify-content:space-between;align-items:center;padding:.5rem .3rem 0;margin-top:.6rem;
+    border-top:.08rem solid var(--line);font-size:.75rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08rem;}
   .pie b{color:var(--ink);font-weight:600;}
-
   @media (prefers-reduced-motion: reduce){ .zona{transition:none;} }
 </style>
 </head>
 <body>
 <div id="tablero">
-  <!-- ===== Cabecera ===== -->
   <header class="topbar">
     <div class="marca">
-      <div class="sello">UAC</div>
+      <div class="sello">UANDINA</div>
       <div>
         <h1>Oficina de Grados y Títulos</h1>
         <p>Universidad Andina del Cusco · Información al estudiante</p>
       </div>
     </div>
-    <div class="meta">
-      <b id="reloj">--:--</b>
-      <span id="fecha-hoy">—</span>
-    </div>
+    <div class="meta"><b id="reloj">--:--</b><span id="fecha-hoy">—</span></div>
   </header>
-
-  <!-- ===== Rejilla ===== -->
   <main class="grid" id="grid"></main>
-
-  <!-- ===== Pie ===== -->
   <footer class="pie">
-    <span><b>UAC</b> · Grados y Títulos · Atención de lunes a viernes</span>
-    <span>Información sujeta a cambios · Consulte los canales oficiales</span>
+    <span><b>UANDINA</b> · Grados y Títulos · Atención de lunes a viernes</span>
+    <span>Central telefónica: <b>084-605000</b> · Operadora anexo <b>1100</b></span>
   </footer>
 </div>
 
 <script>
-/* =====================================================================
-   DATOS EDITABLES
-   ===================================================================== */
+/* ======================= DATOS EDITABLES ======================= */
 var DATOS = {
   consejos: {
     titulo: "Consejos Universitarios",
@@ -345,139 +156,81 @@ var DATOS = {
       { fecha: "2026-11-25", tipo: "Consejo Universitario", hecho: 0 }
     ]
   },
-
-  lineas: [
-    {
-      num: "2", titulo: "Bachillerato", sub: "Cómo obtenerlo", color: "#3f7d5a",
-      pasos: [
-        { t: "Concluir estudios", d: "Plan de estudios completo" },
-        { t: "Constancia de egresado", d: "Solicitarla en la oficina" },
-        { t: "Idioma", d: "Certificado de idioma" },
-        { t: "Trabajo de investigación", d: "Aprobado y registrado" },
-        { t: "Solicitar el grado", d: "Expediente y pago" },
-        { t: "Consejo y diploma", d: "Aprobación y entrega" }
-      ],
-      nota: "Verifique los requisitos vigentes en el reglamento."
-    },
-    {
-      num: "3", titulo: "Título profesional", sub: "Cómo obtenerlo", color: "#3a5f8a",
-      pasos: [
-        { t: "Contar con el grado de bachiller", d: "Registrado" },
-        { t: "Elegir modalidad", d: "Tesis o trabajo de suficiencia" },
-        { t: "Inscribir el proyecto", d: "Con asesor designado" },
-        { t: "Sustentación", d: "Ante jurado" },
-        { t: "Solicitar el título", d: "Expediente y pago" },
-        { t: "Consejo y diploma", d: "Aprobación y entrega" }
-      ],
-      nota: "Verifique los requisitos vigentes en el reglamento."
-    },
-    {
-      num: "4", titulo: "Maestría", sub: "Cómo obtener el grado", color: "#b0662f",
-      pasos: [
-        { t: "Admisión", d: "Con grado de bachiller" },
-        { t: "Cursos y créditos", d: "Según el plan de estudios" },
-        { t: "Idioma", d: "Certificado de idioma" },
-        { t: "Tesis", d: "Proyecto y desarrollo" },
-        { t: "Sustentación", d: "Ante jurado" },
-        { t: "Grado de maestro", d: "Consejo y diploma" }
-      ],
-      nota: "Duración y créditos: según el plan de cada programa."
-    },
-    {
-      num: "5", titulo: "Doctorado", sub: "Cómo obtener el grado", color: "#6b4a8a",
-      pasos: [
-        { t: "Admisión", d: "Con grado de maestro" },
-        { t: "Cursos y créditos", d: "Según el plan de estudios" },
-        { t: "Idioma", d: "Certificado de idioma" },
-        { t: "Tesis original", d: "De investigación" },
-        { t: "Sustentación", d: "Ante jurado" },
-        { t: "Grado de doctor", d: "Consejo y diploma" }
-      ],
-      nota: "Duración y créditos: según el plan de cada programa."
-    }
-  ],
-
-  panel6: {
+  tramites: {
+    titulo: "Trámites",
+    sub: "Código, descripción y precio (S/)",
     color: "#a8453a",
-    tramites: {
-      titulo: "Trámites", sub: "Código, descripción y precio (S/)", segundos: 10,
-      items: [
-        { cod: "C11060032", nombre: "Servicios administrativos", precio: "17" },
-        { cod: "C11030001", nombre: "Autenticado de diploma de grado académico y/o título profesional", precio: "107" },
-        { cod: "C11050001", nombre: "Visado de documentos por hoja", precio: "13" },
-        { cod: "C11040001", nombre: "Fedatado de documento", precio: "3" },
-        { cod: "C11110001", nombre: "Constancia de graduación o titulación", precio: "33" },
-        { cod: "C11140005", nombre: "Duplicado de diploma de bachiller, por pérdida o deterioro (incluye porta diploma)", precio: "800" },
-        { cod: "PROVISIONADO", nombre: "Rectificación de nombres, apellidos o datos en el sistema", precio: "296" },
-        { cod: "C11060011", nombre: "Rectificación de datos en el diploma de bachiller o título profesional, ante la SUNEDU", precio: "58" },
-        { cod: "C11150005", nombre: "Emisión de diploma por rectificación administrativa de datos de grado o título", precio: "116" },
-        { cod: "C11160002", nombre: "Duplicado de carné universitario pregrado", precio: "60" },
-        { cod: "C31210001", nombre: "Duplicado de carné universitario - EPG", precio: "128" },
-        { cod: "PROVISIONADO", nombre: "Obtención de grado de bachiller", precio: "1,569" },
-        { cod: "C33170007", nombre: "Obtención de título profesional", precio: "2,880" },
-        { cod: "C11060009", nombre: "Copia certificada de resoluciones", precio: "22" },
-        { cod: "PROVISIONADO", nombre: "Derecho de graduación de maestría", precio: "4,593" },
-        { cod: "PROVISIONADO", nombre: "Derecho de graduación de doctorado", precio: "5,555" }
-      ]
-    },
-    agenda: {
-      titulo: "Agenda telefónica", sub: "Secretarios académicos · llame al anexo", segundos: 10,
-      items: [
-        { facultad: "Facultad 1", nombre: "Nombre del secretario(a) académico(a)", tel: "000 000", anexo: "000" },
-        { facultad: "Facultad 2", nombre: "Nombre del secretario(a) académico(a)", tel: "000 000", anexo: "000" },
-        { facultad: "Facultad 3", nombre: "Nombre del secretario(a) académico(a)", tel: "000 000", anexo: "000" },
-        { facultad: "Facultad 4", nombre: "Nombre del secretario(a) académico(a)", tel: "000 000", anexo: "000" },
-        { facultad: "Facultad 5", nombre: "Nombre del secretario(a) académico(a)", tel: "000 000", anexo: "000" }
-      ]
-    }
+    segundos: 10,
+    items: [
+      { cod: "C11060032", nombre: "Servicios administrativos", precio: "17" },
+      { cod: "C11030001", nombre: "Autenticado de diploma de grado académico y/o título profesional", precio: "107" },
+      { cod: "C11050001", nombre: "Visado de documentos por hoja", precio: "13" },
+      { cod: "C11040001", nombre: "Fedatado de documento", precio: "3" },
+      { cod: "C11110001", nombre: "Constancia de graduación o titulación", precio: "33" },
+      { cod: "C11140005", nombre: "Duplicado de diploma de bachiller, por pérdida o deterioro (incluye porta diploma)", precio: "800" },
+      { cod: "PROVISIONADO", nombre: "Rectificación de nombres, apellidos o datos en el sistema", precio: "296" },
+      { cod: "C11060011", nombre: "Rectificación de datos en el diploma de bachiller o título profesional, ante la SUNEDU", precio: "58" },
+      { cod: "C11150005", nombre: "Emisión de diploma por rectificación administrativa de datos de grado o título", precio: "116" },
+      { cod: "C11160002", nombre: "Duplicado de carné universitario pregrado", precio: "60" },
+      { cod: "C31210001", nombre: "Duplicado de carné universitario - EPG", precio: "128" },
+      { cod: "PROVISIONADO", nombre: "Obtención de grado de bachiller", precio: "1,569" },
+      { cod: "C33170007", nombre: "Obtención de título profesional", precio: "2,880" },
+      { cod: "C11060009", nombre: "Copia certificada de resoluciones", precio: "22" },
+      { cod: "PROVISIONADO", nombre: "Derecho de graduación de maestría", precio: "4,593" },
+      { cod: "PROVISIONADO", nombre: "Derecho de graduación de doctorado", precio: "5,555" }
+    ]
   },
-
-  /* ===== Carné Universitario ===== */
+  agenda: {
+    titulo: "Agenda telefónica",
+    sub: "Secretarías académicas y filiales · 084-605000",
+    color: "#3a5f8a",
+    segundos: 10,
+    secciones: [
+      {
+        titulo: "Secretarías académicas", sub: "Facultades y Posgrado",
+        items: [
+          { facultad: "Ciencias de la Salud", nombre: "Secretaría Académica", anexo: "3101" },
+          { facultad: "Ciencias Económicas, Administrativas y Contables", nombre: "Secretaría Académica", anexo: "—" },
+          { facultad: "Ciencias Jurídicas, Contables y Sociales", nombre: "Secretaría Académica", anexo: "—" },
+          { facultad: "Ingeniería y Arquitectura", nombre: "Secretaría Académica", anexo: "—" },
+          { facultad: "Educación y Ciencias de la Comunicación", nombre: "Secretaría Académica", anexo: "—" },
+          { facultad: "Escuela de Posgrado", nombre: "Dirección de Posgrado", anexo: "—" }
+        ]
+      },
+      {
+        titulo: "Filiales", sub: "Anexos directos",
+        items: [
+          { facultad: "Filial Quillabamba", nombre: "Dirección / Secretaría / Biblioteca", anexo: "8201 · 8200 · 8210" },
+          { facultad: "Filial Puerto Maldonado", nombre: "Secretaría / Coordinación / Biblioteca", anexo: "8100 · 8101 · 8110" },
+          { facultad: "Filial Sicuani", nombre: "Dirección / Secretaría / Mesa de partes", anexo: "8301 · 8300 · 8302" }
+        ]
+      }
+    ]
+  },
   carne: {
     titulo: "Carné Universitario 2026-II",
     sub: "Convocatoria oficial · Pregrado",
     color: "#b58a1f",
-    url: "https://uandina.edu.pe/noticias/carne-universitario-pregrado-2026ii",
     bloques: [
-      {
-        tipo: "cerrado",
-        tag: "Cerrado",
-        titulo: "Solicitud de carné 2026-II",
+      { tipo: "cerrado", tag: "Cerrado", titulo: "Solicitud de carné 2026-II",
         texto: "La solicitud se realizó mediante el <b>ERP University</b> del estudiante.",
-        fechas: ["31 ago 2026", "23 set 2026"]
-      },
-      {
-        tipo: "cerrado",
-        tag: "Cerrado",
-        titulo: "Recepción de fotografías",
-        texto: "Envío al correo <b>carneuniversitario@uandina.edu.pe</b> con los requisitos SUNEDU (JPG, fondo blanco, 240×288 px, menos de 50 KB).",
-        fechas: ["31 ago 2026", "18 set 2026"]
-      },
-      {
-        tipo: "proximo",
-        tag: "Próximamente",
-        titulo: "Nueva solicitud · semestre 2027-I",
+        fechas: ["31 ago 2026", "23 set 2026"] },
+      { tipo: "cerrado", tag: "Cerrado", titulo: "Recepción de fotografías",
+        texto: "Envío al correo <b>carneuniversitario@uandina.edu.pe</b> con requisitos SUNEDU (JPG, fondo blanco, 240×288 px, menos de 50 KB).",
+        fechas: ["31 ago 2026", "18 set 2026"] },
+      { tipo: "proximo", tag: "Próximamente", titulo: "Nueva solicitud · semestre 2027-I",
         texto: "La próxima convocatoria se abrirá para el semestre <b>2027-I</b>. Aún no hay fecha exacta; se anunciará por los canales oficiales.",
-        fechas: ["2027-I", "Por confirmar"]
-      },
-      {
-        tipo: "cerrado",
-        tag: "Restricción",
-        titulo: "Duplicados de carné",
-        texto: "No se pueden solicitar duplicados hasta que se abra la convocatoria 2027-I. Costo referencial del duplicado: <b>S/ 60.00</b> (código C11160002).",
-        fechas: ["Hasta 2027-I", ""]
-      }
-    ],
-    qrNota: "Escanee para ver la convocatoria oficial completa",
-    entrega: "Entrega de carnés: octubre de 2026"
+        fechas: ["2027-I", "Por confirmar"] },
+      { tipo: "cerrado", tag: "Restricción", titulo: "Duplicados de carné",
+        texto: "No se pueden solicitar duplicados hasta que se abra la convocatoria 2027-I. Costo referencial: <b>S/ 60.00</b> (código C11160002).",
+        fechas: ["Hasta 2027-I", ""] }
+    ]
   }
 };
 
-/* =====================================================================
-   FUNCIONAMIENTO
-   ===================================================================== */
+/* ======================= FUNCIONAMIENTO ======================= */
 (function(){
-  var tablero = document.getElementById('grid');
+  var grid = document.getElementById('grid');
   var MESES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Set','Oct','Nov','Dic'];
   var DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 
@@ -487,26 +240,20 @@ var DATOS = {
     if (texto !== undefined && texto !== null) e.textContent = texto;
     return e;
   }
-
   function escalar(){
-    var u = Math.min(window.innerWidth / 100, window.innerHeight / 56.25);
-    document.documentElement.style.fontSize = u + 'px';
+    document.documentElement.style.fontSize = Math.min(window.innerWidth/100, window.innerHeight/56.25) + 'px';
   }
-  window.addEventListener('resize', escalar);
-  escalar();
+  window.addEventListener('resize', escalar); escalar();
 
-  /* ===== Reloj ===== */
   function tick(){
     var d = new Date();
-    var hh = String(d.getHours()).padStart(2,'0');
-    var mm = String(d.getMinutes()).padStart(2,'0');
-    document.getElementById('reloj').textContent = hh + ':' + mm;
+    document.getElementById('reloj').textContent =
+      String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
     document.getElementById('fecha-hoy').textContent =
       DIAS[d.getDay()] + ', ' + d.getDate() + ' ' + MESES[d.getMonth()] + ' ' + d.getFullYear();
   }
   tick(); setInterval(tick, 30000);
 
-  /* ===== Panel base ===== */
   function nuevoPanel(num, titulo, sub, color, clases){
     var p = h('div', 'panel' + (clases ? ' ' + clases : ''));
     p.style.setProperty('--c', color);
@@ -517,20 +264,15 @@ var DATOS = {
     tt.appendChild(h('p', '', sub));
     cab.appendChild(tt);
     var cuerpo = h('div', 'cuerpo');
-    p.appendChild(cab);
-    p.appendChild(cuerpo);
+    p.appendChild(cab); p.appendChild(cuerpo);
     return { el: p, cuerpo: cuerpo, h2: tt.querySelector('h2'), sub: tt.querySelector('p') };
   }
 
-  /* ===== Paginador ===== */
+  /* Paginador: reparte los elementos en páginas según el espacio disponible */
   function paginar(panel, grupos, segundos){
-    var zona = h('div', 'zona');
-    var puntos = h('div', 'puntos');
-    panel.cuerpo.appendChild(zona);
-    panel.cuerpo.appendChild(puntos);
-    var paginas = [];
-    var actual = 0;
-    var tmr = null;
+    var zona = h('div', 'zona'), puntos = h('div', 'puntos');
+    panel.cuerpo.appendChild(zona); panel.cuerpo.appendChild(puntos);
+    var paginas = [], actual = 0, tmr = null;
 
     function medir(){
       paginas = [];
@@ -539,11 +281,9 @@ var DATOS = {
         zona.innerHTML = '';
         g.items.forEach(function(it, i){
           zona.appendChild(g.dibujar(it, i));
-          var lleno = zona.clientHeight > 0 && zona.scrollHeight > zona.clientHeight + 1;
-          if (pag.length && lleno){
+          if (pag.length && zona.clientHeight > 0 && zona.scrollHeight > zona.clientHeight + 1){
             paginas.push({ g: gi, items: pag });
-            pag = [];
-            zona.innerHTML = '';
+            pag = []; zona.innerHTML = '';
             zona.appendChild(g.dibujar(it, i));
           }
           pag.push({ it: it, i: i });
@@ -552,47 +292,34 @@ var DATOS = {
       });
       zona.innerHTML = '';
     }
-
     function pintar(){
-      var pg = paginas[actual];
-      var g = grupos[pg.g];
+      var pg = paginas[actual], g = grupos[pg.g];
       if (g.titulo !== undefined) panel.h2.textContent = g.titulo;
       if (g.sub !== undefined) panel.sub.textContent = g.sub;
       zona.innerHTML = '';
       pg.items.forEach(function(e){ zona.appendChild(g.dibujar(e.it, e.i)); });
       puntos.innerHTML = '';
-      if (paginas.length > 1){
+      if (paginas.length > 1)
         for (var k = 0; k < paginas.length; k++)
           puntos.appendChild(h('div', 'punto-p' + (k === actual ? ' on' : '')));
-      }
     }
-
     function programar(){
       var g = grupos[paginas[actual].g];
       tmr = setTimeout(function(){
         zona.style.opacity = '0';
         setTimeout(function(){
           actual = (actual + 1) % paginas.length;
-          pintar();
-          zona.style.opacity = '1';
-          programar();
+          pintar(); zona.style.opacity = '1'; programar();
         }, 350);
       }, (g.segundos || segundos || 10) * 1000);
     }
-
     return {
-      iniciar: function(){
-        medir();
-        actual = 0;
-        if (!paginas.length) return;
-        pintar();
-        if (paginas.length > 1) programar();
-      },
+      iniciar: function(){ medir(); actual = 0; if (!paginas.length) return; pintar(); if (paginas.length > 1) programar(); },
       detener: function(){ if (tmr) clearTimeout(tmr); }
     };
   }
 
-  /* ===== Panel 1: Consejos ===== */
+  /* ---------- 1. Consejos ---------- */
   var C = DATOS.consejos;
   var panel1 = nuevoPanel("1", C.titulo, C.sub, C.color);
   var paginador1 = null;
@@ -605,20 +332,17 @@ var DATOS = {
     var proximas = [], enProceso = [];
     C.sesiones.forEach(function(s){
       var p = s.fecha.split('-');
-      var f = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
-      var dias = Math.round((f.getTime() - hoy0.getTime()) / 86400000);
+      var f = new Date(+p[0], +p[1]-1, +p[2]);
+      var dias = Math.round((f - hoy0) / 86400000);
       var e = { f: f, dias: dias, tipo: s.tipo, hecho: s.hecho, nota: s.nota };
       if (dias >= 0) proximas.push(e);
       else if (typeof s.hecho === 'number' && s.hecho < 3) enProceso.push(e);
     });
-    function porFecha(a,b){ return a.f.getTime() - b.f.getTime(); }
+    function porFecha(a,b){ return a.f - b.f; }
     proximas.sort(porFecha); enProceso.sort(porFecha);
     var lista = proximas.concat(enProceso);
+    if (!lista.length){ panel1.cuerpo.appendChild(h('div', 'vacio', 'Fechas por confirmar')); return; }
 
-    if (!lista.length){
-      panel1.cuerpo.appendChild(h('div', 'vacio', 'Fechas por confirmar'));
-      return;
-    }
     paginador1 = paginar(panel1, [{
       items: lista,
       dibujar: function(it){
@@ -654,178 +378,91 @@ var DATOS = {
     paginador1.iniciar();
   }
 
-  /* ===== Paneles línea de tiempo ===== */
-  function panelLinea(L){
-    var p = nuevoPanel(L.num, L.titulo, L.sub, L.color);
-    var n = L.pasos.length;
-    var linea = h('div', 'linea');
-    var riel = h('div', 'riel');
-    riel.style.left = (50/n) + '%';
-    riel.style.right = (50/n) + '%';
-    linea.appendChild(riel);
-    L.pasos.forEach(function(s, i){
-      var paso = h('div', 'paso');
-      var abajo = (i % 2 === 0);
-      var arriba = h('div', 'lado arriba');
-      var bajo = h('div', 'lado abajo');
-      var txt = h('div', 'txt' + (i === 0 ? ' ini' : (i === n-1 ? ' fin' : '')));
-      txt.appendChild(h('b', '', s.t));
-      txt.appendChild(h('span', '', s.d));
-      if (abajo){ bajo.appendChild(h('div', 'tallo')); bajo.appendChild(txt); }
-      else { arriba.appendChild(txt); arriba.appendChild(h('div', 'tallo')); }
-      paso.appendChild(arriba);
-      paso.appendChild(h('div', 'bola', i + 1));
-      paso.appendChild(bajo);
-      linea.appendChild(paso);
-    });
-    p.cuerpo.appendChild(linea);
-    if (L.nota) p.cuerpo.appendChild(h('div', 'nota', L.nota));
-    return p.el;
-  }
+  /* ---------- 2. Trámites ---------- */
+  var T = DATOS.tramites;
+  var panelT = nuevoPanel("2", T.titulo, T.sub, T.color);
+  var paginadorT = paginar(panelT, [{
+    items: T.items, segundos: T.segundos,
+    dibujar: function(it){
+      var fila = h('div', 'tramite');
+      fila.appendChild(h('div', 'cod' + (it.cod === 'PROVISIONADO' ? ' prov' : ''), it.cod));
+      var nom = h('div', 'nom');
+      nom.appendChild(h('b', '', it.nombre));
+      fila.appendChild(nom);
+      var precio = h('div', 'precio');
+      precio.appendChild(h('small', '', 'S/'));
+      precio.appendChild(document.createTextNode(it.precio));
+      fila.appendChild(precio);
+      return fila;
+    }
+  }], 10);
 
-  /* ===== Panel 6: Trámites + Agenda ===== */
-  var P6 = DATOS.panel6;
-  var panel6 = nuevoPanel("6", P6.tramites.titulo, P6.tramites.sub, P6.color);
-  var paginador6 = paginar(panel6, [
-    {
-      titulo: P6.tramites.titulo, sub: P6.tramites.sub, segundos: P6.tramites.segundos,
-      items: P6.tramites.items,
-      dibujar: function(it){
-        var fila = h('div', 'tramite');
-        fila.appendChild(h('div', 'cod' + (it.cod === 'PROVISIONADO' ? ' prov' : ''), it.cod));
-        var nom = h('div', 'nom');
-        nom.appendChild(h('b', '', it.nombre));
-        if (it.detalle) nom.appendChild(h('span', '', it.detalle));
-        fila.appendChild(nom);
-        var precio = h('div', 'precio');
-        precio.appendChild(h('small', '', 'S/'));
-        precio.appendChild(document.createTextNode(it.precio));
-        fila.appendChild(precio);
-        return fila;
-      }
-    },
-    {
-      titulo: P6.agenda.titulo, sub: P6.agenda.sub, segundos: P6.agenda.segundos,
-      items: P6.agenda.items,
+  /* ---------- 3. Agenda ---------- */
+  var A = DATOS.agenda;
+  var panelA = nuevoPanel("3", A.titulo, A.sub, A.color);
+  var paginadorA = paginar(panelA, A.secciones.map(function(sec){
+    return {
+      titulo: sec.titulo, sub: sec.sub, items: sec.items, segundos: A.segundos,
       dibujar: function(it){
         var fila = h('div', 'contacto');
-        var nom = h('div', 'nom fac');
+        var nom = h('div', 'nom');
         nom.appendChild(h('b', '', it.facultad));
         nom.appendChild(h('span', '', it.nombre));
         fila.appendChild(nom);
         var tel = h('div', 'tel');
-        tel.appendChild(h('b', '', it.tel));
-        tel.appendChild(h('span', '', 'Anexo ' + it.anexo));
+        tel.appendChild(h('b', '', it.anexo));
+        tel.appendChild(h('span', '', 'Anexo'));
         fila.appendChild(tel);
         return fila;
       }
-    }
-  ], 10);
+    };
+  }), 10);
 
-  /* ===== Panel Carné Universitario ===== */
+  /* ---------- Carné (ancho completo) ---------- */
   function panelCarne(){
     var K = DATOS.carne;
     var p = nuevoPanel("★", K.titulo, K.sub, K.color, 'carne');
-    // Cabecera especial: reemplazamos el número por estrella y ajustamos
-    p.el.querySelector('.num').textContent = '★';
-
-    var grid = h('div', 'carne-grid');
-    var info = h('div', 'carne-info');
-
+    p.el.querySelector('.num').style.background = K.color;
+    var cont = h('div', 'carne-bloques');
     K.bloques.forEach(function(b){
       var blo = h('div', 'carne-bloque ' + b.tipo);
       var h3 = h('h3');
-      h3.appendChild(document.createTextNode(b.titulo + ' '));
-      var tag = h('span', 'tag ' + b.tipo, b.tag);
-      h3.appendChild(tag);
+      h3.appendChild(document.createTextNode(b.titulo));
+      h3.appendChild(h('span', 'tag ' + b.tipo, b.tag));
       blo.appendChild(h3);
-      var txt = h('p');
-      txt.innerHTML = b.texto;
-      blo.appendChild(txt);
+      var txt = h('p'); txt.innerHTML = b.texto; blo.appendChild(txt);
       if (b.fechas && b.fechas[0]){
-        var fechas = h('div', 'fechas');
-        var f1 = h('span', 'bloque', b.fechas[0]);
-        fechas.appendChild(f1);
-        if (b.fechas[1]){
-          fechas.appendChild(h('span', 'guion', '→'));
-          var f2 = h('span', 'bloque', b.fechas[1]);
-          fechas.appendChild(f2);
-        }
-        blo.appendChild(fechas);
+        var f = h('div', 'fechas');
+        f.appendChild(h('span', 'bloque', b.fechas[0]));
+        if (b.fechas[1]){ f.appendChild(h('span', 'guion', '→')); f.appendChild(h('span', 'bloque', b.fechas[1])); }
+        blo.appendChild(f);
       }
-      info.appendChild(blo);
+      cont.appendChild(blo);
     });
-
-    grid.appendChild(info);
-
-    // QR
-    var qrBox = h('div', 'carne-qr');
-    var qr = h('div', 'qr');
-    var img = document.createElement('img');
-    img.alt = 'QR convocatoria carné universitario';
-    img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=' + encodeURIComponent(K.url);
-    qr.appendChild(img);
-    qrBox.appendChild(qr);
-    var nota = h('p');
-    nota.innerHTML = '<b>' + K.qrNota + '</b>' + K.entrega;
-    qrBox.appendChild(nota);
-    var url = h('div', 'url', K.url.replace(/^https?:\/\//, ''));
-    qrBox.appendChild(url);
-    grid.appendChild(qrBox);
-
-    p.cuerpo.appendChild(grid);
+    p.cuerpo.appendChild(cont);
     return p.el;
   }
 
-  /* ===== Armado de rejilla (3x2) =====
-     Fila 1: [Carné destacado (2 col)] [Consejos]
-     Fila 2: [Bachillerato] [Título] [Maestría]
-     Fila 3 (fila 2 de la rejilla 3x2): [Doctorado] [Trámites/Agenda (2 col)]
-     Ajustamos para 6 celdas: 
-       - Carné (span 2) + Consejos
-       - Bachillerato + Título + Maestría
-       - Doctorado + Panel6 (span 2)  -> ocupa fila completa pero panel6 span 2
-     Total visual: 2 filas de 3 columnas con 6 celdas lógicas.
-  */
-  var f1 = document.createElement('div');
-  // Reordenamos para 3 columnas x 2 filas exactas:
-  // R1C1-2: Carné (span 2) | R1C3: Consejos
-  // R2C1: Bachillerato | R2C2: Título | R2C3: Maestría
-  // R3? No cabe: la rejilla tiene 2 filas. Ajustamos a 3 filas.
-  // Cambiamos grid a 3 filas para albergar todo cómodamente.
-  document.querySelector('.grid').style.gridTemplateRows = '1.15fr 1fr 1fr';
+  /* ---------- Armado: [Consejos][Trámites][Agenda] / [Carné] ---------- */
+  grid.appendChild(panel1.el);
+  grid.appendChild(panelT.el);
+  grid.appendChild(panelA.el);
+  grid.appendChild(panelCarne());
 
-  tablero.appendChild(panelCarne());           // span 2
-  tablero.appendChild(panel1.el);              // 1
-  tablero.appendChild(panelLinea(DATOS.lineas[0]));
-  tablero.appendChild(panelLinea(DATOS.lineas[1]));
-  tablero.appendChild(panelLinea(DATOS.lineas[2]));
-  tablero.appendChild(panelLinea(DATOS.lineas[3]));
-  tablero.appendChild(panel6.el);              // span 2 en fila 3
-  // Ajuste: Doctorado queda en R3C1, panel6 span 2 en R3C2-3
-
-  // panel6 ocupa 2 columnas
-  panel6.el.style.gridColumn = 'span 2';
-
-  /* ===== Arranque ===== */
   pintarConsejos();
-  paginador6.iniciar();
+  paginadorT.iniciar();
+  paginadorA.iniciar();
   setInterval(pintarConsejos, 3600000);
 
-  /* ===== Auto-recarga (solo si está publicada) ===== */
+  /* ---------- Auto-recarga ---------- */
   var base = null;
   function vigilar(){
     fetch(location.href.split('#')[0].split('?')[0] + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function(r){ return r.text(); })
-      .then(function(txt){
-        if (base === null){ base = txt; return; }
-        if (txt !== base) location.reload();
-      })
+      .then(function(txt){ if (base === null){ base = txt; return; } if (txt !== base) location.reload(); })
       .catch(function(){});
   }
-  vigilar();
-  setInterval(vigilar, 60000);
-
+  vigilar(); setInterval(vigilar, 60000);
   setInterval(function(){
     var d = new Date();
     if (d.getHours() === 3 && d.getMinutes() === 0 && d.getSeconds() < 20) location.reload();
